@@ -1,0 +1,223 @@
+\documentclass{article}
+
+\usepackage{kotex}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\linespread{1.3}
+
+\geometry{a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+\title{Iguana\TeX으로 PPT에 수식을 넣어보자!}
+\author{Eun-Taek Kang\\ \textit{Department of Physics, Sogang University, Seoul, Korea}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{PPT에 수식을 넣을 때}
+
+우리가 일반적으로 Microsoft Word나 PowerPoint에서 수식을 입력할 때는 수식 편집기를 사용합니다. 수식 편집기를 통해 수식을 입력할 경우, UNICODE 또는 \TeX 문법을 이용할 수 있습니다. 그러나, \TeX 문법을 이용해 PowerPoint에서 제공하는 입력기만으로 수식을 입력하는 것은 상당히 고달픈 일입니다. 예시를 보도록 합시다. 먼저 이차방정식의 근의 공식을 입력하는 경우입니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fig1.png}
+    \caption{PowerPoint에서 입력한 이차방정식의 근의 공식}
+\end{figure}
+
+\noindent
+사실, 이차방정식의 근의 공식정도는 수식 탭에서 기본적으로 제공하는 소스를 통해 입력할 수 있습니다. 그럼, 다음 예시를 볼까요? 우리는 이제 다음과 같은 슈뢰딩거 방정식을 입력하려고 합니다.
+\[ i \hbar \frac{\partial}{\partial t} \psi = \widehat{H} \psi \]
+이를 PowerPoint에 입력하면 다음과 같습니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig2.png}
+    \caption{PowerPoint에서 입력한 슈뢰딩거 방정식}
+\end{figure}
+
+\noindent
+수식 입력기에 익숙하신 분들은 크게 어렵지 않게 입력하셨을 것입니다. 그러나, 수식 입력기에 익숙하지 않은 분들은 분수를 의미하는 'frac' 명령어와 연산자의 'hat' 명령어를 입력할 때, 그림의 오른쪽과 같이 꼬이는 경우가 발생할 수 있습니다. ($\psi$가 못생긴 것은 덤..) 또한, 수식 입력기에서 제공하는 명령어가 제한적이기 때문에, 복잡한 수식을 입력하는 데 어려움이 있습니다. 마지막으로, 다음과 같은 민코프스키 계량을 입력한다고 해봅시다.
+
+\[ds^2 = \begin{pmatrix} cdt & dx & dy & dz \end{pmatrix} \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} cdt \\ dx \\ dy \\ dz \end{pmatrix}\]
+
+\newpage
+
+\noindent
+이를 PowerPoint에 입력을 시도하면 다음과 같습니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig3.png}
+    \caption{PowerPoint에서 입력을 시도한(...) 민코프스키 계량}
+\end{figure}
+
+\noindent
+네. 수식 입력기에서 행렬을 입력하는 일은 정말 처참한 일입니다. 물론 본인이 수식 입력기의 progamer정도 된다면 가능은 하겠지만, 일반인들에게는 매우매우 어려운 작업입니다... 그리고, 무엇보다도 수식 입력기는 중간중간에 디스플레이가 지멋대로 바뀌는 등의 문제들을 해결하다 보면 입력 시간이 상당히 오래 걸립니다. (물론 필자는 워드 자체를 끔찍하게 혐오하기에, 이걸로 수식을 써본 적은 거의 없긴 합니다..)
+
+\vspace{5mm}
+\noindent
+그리고, Microsoft에서 제공하는 수식 폰트는 Cambria Math인데, 이 폰트가 개인차가 있겠지만 상당히... 이쁘지가 않습니다... 제가 예시로 보여드린 수식들의 폰트 그대로 PowerPoint에 입력할 수 있다면 얼마나 좋을까요? 심지어 그것이 기존에 사용하던 문법과 호환되면서, 입력 시간도 줄어든다면 말이죠! 이 문제를 해결하기 위해 오늘 Iguana\TeX을 소개해드리고자 합니다.
+
+\section{\TeX이란?}
+
+그 전에 먼저, \TeX이 뭔지 설명을 드려야 할 것 같습니다. \TeX은 고품질의 타이포그래피를 위한 조판 시스템입니다. 수학 및 과학 문서 작성에 특히 강력한 기능을 제공합니다. \TeX는 조판을 위한 문법의 이름이고, 이를 실행하는 도구의 이름을 \LaTeX이라고 칭합니다. 실제로 \TeX 문법은 방금 보셨던 MS Office의 수식 입력기나 Notion과 같은 마크다운 기반 에디터에서 수식을 입력하는데 사용되고 있습니다.
+
+\vspace{5mm}
+\noindent
+이 문서에서 \LaTeX에 대한 모든 것을 설명하기에는 한계가 있으니 \LaTeX에 대한 기본적인 소개를 원하면 서강대학교 수학과 13학번 선배님인 권현우(Will Kwon)님\footnote{서강대학교 수학과에서 학사, 석사 후 현재 Brown University에서 박사 과정에 있습니다.}의 Youtube 강의나 자료를 참조하시길 바랍니다. \href{https://youtu.be/s4yRFzOcq1c?si=eHVe4cMsVC2gLyQN}{\textcolor{blue}{\underline{Youtube 링크}}}, \href{https://willkwon-math.kr}{\textcolor{blue}{\underline{Will Kwon's Website}}} 이를 통해 기본적인 \LaTeX을 익히면, Iguana\TeX을 사용할 준비가 되었습니다!
+
+\section{Iguana\TeX이란?}
+
+Iguana\TeX은 Microsoft PowerPoint에서 \TeX 문법을 사용하여 작성된 수식을 벡터 이미지의 형태로 변환한 뒤, PPT에 삽입할 수 있게 해주는 PowerPoint 플러그인의 한 종류입니다. 이를 통해 사용자는 복잡한 수식을 보다 쉽게 입력하고, 일관된 폰트 스타일을 유지할 수 있습니다. 먼저, 벡터가 무엇인지 간단히 보여주려 합니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fig4.png}
+    \caption{벡터와 비트맵}
+\end{figure}
+
+\noindent  
+벡터는 수학적인 대응 관계로 만든 이미지이고, 비트맵은 우리가 흔히 도트 찍는다 하죠? 점들의 합으로 이미지를 표현한 것입니다. 우리가 디자이너들은 아니기 때문에, 간단히만 설명드리자면 벡터 이미지는 아무리 확대하고 축소해도 해상도가 깨지지 않습니다! 그에 비해 비트맵은 변형을 가하면 그림이 깨집니다. 그림판에서 사진 크기 조정하는 느낌으로 접근하면 느낌이 오실겁니다. 따라서, Iguana\TeX을 통해 발표 자료에 수식을 굉장히 깔끔한 형태로 삽입할 수 있습니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\linewidth]{fig5.png}
+    \caption{Iguana\TeX으로 삽입한 수식들 \cancel{(캬아$\sim \sim \sim$)}}
+\end{figure}
+
+\noindent
+어때요? 확실히 수식이 이쁘게 들어갔죠? 그래서, 발표 자료에 수식을 삽입할 때는 사용 능력이 된다면! Iguana\TeX을 사용하는 것이 좋습니다. 지금부터, Iguana\TeX의 설치법과 사용법을 알아보도록 합시다.
+
+\section{설치법}
+
+\subsection{For Windows}
+
+Iguana\TeX을 설치하기 위해 필요한 프로그램은 Windows 기준으로 다음과 같습니다.
+\begin{itemize}
+    \item TeXlive $\rightarrow$ \LaTeX 컴파일러, 패키지 등을 제공합니다. \href{https://www.tug.org/texlive/}{\textcolor{blue}{\underline{Download}}}
+    \item ghostscript Ver 9.26\footnote{최신판은 현재 10.05.1이지만, 9.26이 제일 최적화된 버전입니다.} $\rightarrow$ PDF 파일을 처리하기 위한 도구입니다. \href{https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs926}{\textcolor{blue}{\underline{Download}}}
+    \item TeX2img $\rightarrow$ \TeX 문서를 이미지로 변환하는 도구입니다. \href{https://tex2img.tech/index.en.html}{\textcolor{blue}{\underline{Download}}}
+    \item ImageMagick $\rightarrow$ 이미지 변환 및 편집을 위한 도구입니다. \href{https://imagemagick.org/script/download.php#windows}{\textcolor{blue}{\underline{Download}}}
+    \item Iguana\TeX $\rightarrow$ PowerPoint에서 수식을 입력할 수 있게 해주는 도구입니다. \href{https://www.jonathanleroux.org/software/iguanatex/}{\textcolor{blue}{\underline{Download}}} / \href{https://github.com/Jonathan-LeRoux/IguanaTex/releases}{\textcolor{blue}{\underline{GitHub}}}
+    \item TeXstudio $\rightarrow$ \LaTeX 에디터입니다. \href{https://www.texstudio.org/}{\textcolor{blue}{\underline{Download}}}
+\end{itemize}
+
+\noindent
+먼저 TeXlive를 설치합니다. 설치할 때, 기본적으로 설치되는 패키지의 수가 너무 적기 때문에, 설치 옵션에서 'full'을 선택하여 모든 패키지를 설치하는 것을 권장합니다. (용량이 5GB 정도 됩니다.) 설치 과정은 약 40분 정도 소요됩니다. 여유를 가지고 기다려 보면 좋겠습니다.
+
+\vspace{3mm} \noindent
+그 다음, ghostscript를 설치해야하는데, gs926aw64.exe 파일을 다운로드하여 설치합니다. 아직 32bit 컴퓨터를 사용하고 있는 사람이 없을 것이라 생각되지만, 혹여 있다면 gs926w32.exe 파일을 다운로드하여 설치하면 됩니다. 추후, Iguana\TeX 설정에서 ghostscript의 경로를 지정해주어야 하니, 설치 경로를 기억해 둡시다. 기본적으로 ``C:$\backslash$Program Files$\backslash$gs$\backslash$gs9.26$\backslash$bin$\backslash$gswin64c.exe''에 설치됩니다.
+
+\newpage \noindent
+이번엔, ImageMagick을 설치합니다. ImageMagick-7.1.2-2-Q16-x64-dll.exe 파일을 다운로드하여 설치합니다. 설치가 완료되면, 설치 경로를 기억해 둡시다. 기본적으로 ``C:$\backslash$Program Files$\backslash$ImageMagick-7.1.2-Q16-HDRI$\backslash$identify.exe''에 설치됩니다. 설치 과정에서 반드시 \textcolor{red}{``install legacy utilities'' / ``install development headers and librariese for C and C++''}를 체크해줘야 합니다!
+
+\vspace{3mm} \noindent
+그 후, TeX2img를 설치합니다. TeX2img 2.2.1.zip을 다운받아 압축을 해제하면 되고, 압축 해제된 폴더에서 TeX2imgc.exe의 경로를 기억해 둡시다. 이 경로는 사람들마다 다를 수 있으니, 본인이 직접 찾아줍시다. (ex. C:$\backslash$Users$\backslash$USER$\backslash$Downloads\\$\backslash$TeX2img$\backslash$TeX2imgc.exe)
+
+\vspace{3mm} \noindent
+그리고, TeXstudio를 설치합니다. TeXstudio 4.8.8을 다운로드 받아 사용하시면 되고, 일반적으로 설치 경로는 ``C:$\backslash$Program Files$\backslash$TeXstudio$\backslash$TeXstudio.exe''입니다.
+
+\vspace{3mm} \noindent
+마지막으로, PowerPoint에 Iguana\TeX을 추가할 차례입니다. IguanaTex\_v1\_62\_1.ppam을 다운로드하여 PowerPoint에 추가합니다. 추가하는 방법은 다음과 같습니다.
+\begin{enumerate}
+    \item 파워포인트를 실행하여 파일 $\rightarrow$ 옵션 $\rightarrow$ 추가 기능으로 들어갑니다.
+    \item 관리 탭에서 PowerPoint 추가 기능을 선택하고 이동 버튼을 클릭합니다.
+    \item 새로 설치 버튼을 눌러 IguanaTex\_v1\_62\_1.ppam 파일을 선택합니다.
+    \item 확인을 눌러 추가 기능을 설치합니다.
+\end{enumerate}
+
+\noindent
+이렇게 하면, 파워포인트 윗쪽 탭에 IguanaTex 탭이 추가된 것을 볼 수 있습니다. 이제, Iguana\TeX의 설정을 해주어야 합니다. IguanaTex 탭에서 Options를 클릭하여 설정 창을 열어 다음과 같이 설정합니다.
+\begin{itemize}
+    \item Set ghostscript command에 gswin64c.exe의 경로를 입력합니다.
+    \item Set full path to ImageMagick's magick에 identify.exe의 경로를 입력합니다.
+    \item Set external editor command에 texstudio.exe의 경로를 입력합니다.
+    \item Set full path to TeX2imgc (vector output)에 TeX2imgc.exe의 경로를 입력합니다.
+    \item LaTeX Engine은 latex(DVI)로 설정합니다.\footnote{pdflatex가 권장 옵션이지만, latex(DVI)로 사용하는 것이 PPT에 바로 입력되어 좋습니다.}
+\end{itemize}
+
+\noindent
+이 과정을 모두 거쳤다면, 무사히 설치가 완료되었습니다! Iguana\TeX을 사용할 준비가 완료된 것입니다!
+
+\subsection{For MacOS}
+
+Iguana\TeX을 설치하기 위해 필요한 프로그램은 MacOS 기준으로 다음과 같습니다.
+\begin{itemize}
+    \item MacTeX $\rightarrow$ \LaTeX 컴파일러, 패키지 등을 제공합니다. \href{https://www.tug.org/mactex/}{\textcolor{blue}{\underline{Download}}}
+    \item ghostscript Ver 9.26\footnote{최신판은 현재 10.05.1이지만, 9.26이 제일 최적화된 버전입니다.} $\rightarrow$ PDF 파일을 처리하기 위한 도구입니다. \href{https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs926}{\textcolor{blue}{\underline{Download}}}
+    \item TeX2img $\rightarrow$ \TeX 문서를 이미지로 변환하는 도구입니다. \href{https://tex2img.tech/index.en.html}{\textcolor{blue}{\underline{Download}}}
+    \item ImageMagick $\rightarrow$ 이미지 변환 및 편집을 위한 도구입니다. \href{https://imagemagick.org/script/download.php#windows}{\textcolor{blue}{\underline{Download}}}
+    \item Iguana\TeX $\rightarrow$ PowerPoint에서 수식을 입력할 수 있게 해주는 도구입니다. \href{https://www.jonathanleroux.org/software/iguanatex/}{\textcolor{blue}{\underline{Download}}} / \href{https://github.com/Jonathan-LeRoux/IguanaTex/releases}{\textcolor{blue}{\underline{GitHub}}}
+    \item (TeXstudio) $\rightarrow$ \LaTeX 에디터인데, 기본적으로 MacTeX에 포함되어 있습니다. (안 깔아도 됨) \href{https://www.texstudio.org/}{\textcolor{blue}{\underline{Download}}}
+\end{itemize}
+
+\noindent
+만약, 여러분들이 homebrew라는 확장 프로그램 관리 도구를 사용하고 있다면, 터미널에서 다음과 같이 입력하여 필요한 프로그램들을 설치할 수 있습니다.
+\begin{verbatim}
+    brew tap tsung-ju/iguanatexmac
+    brew install --cask --no-quarantine iguanatexmac latexit-metadata
+\end{verbatim}
+
+\noindent
+그러면 우리는, MacTeX과 TeXstudio만 설치해주면? Iguana\TeX을 사용할 준비가 완료된 것입니다! PowerPoint를 열어 Main Settings에서 LaTeX Engine이 latex(DVI)로 설정되어 있는지 확인해줍시다. 나머지 경로들은 homebrew를 이용한 설치 과정에서 자동으로 경로를 탐지하여 설정됩니다.
+
+\section{사용법}
+
+Iguana\TeX을 사용하는 방법으론, 먼저 PowerPoint에서 IguanaTeX 탭의 New LaTeX display를 클릭하여 수식 입력의 템플릿을 설정해 줍니다. 여기서 원하는 패키지와 수식 입력 공간을 미리 만들고 `Make Default` 버튼을 클릭하여 기본 템플릿으로 설정할 수 있습니다. 필자는 다음과 같이 주로 설정해둡니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig6.png}
+    \caption{필자의 IguanaTeX 템플릿 설정}
+\end{figure}
+
+\noindent
+템플릿은 어떻게 짜든 상관 없으나, 반드시 $\backslash$pagestyle\{empty\}를 포함시켜야 불팔요한 페이지 번호가 같이 출력되는 일을 막을 수 있습니다. 그리고, 수식 입력 공간은 반드시 `$\backslash$[$\backslash$]' 또는 `\$\$'로 감싸주어야 합니다. 템플릿 설정이 모두 끝났다면, 다음과 같이 원하는 수식을 입력합니다. 
+
+\newpage
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig8.png}
+    \caption{예시 수식 입력}
+\end{figure}
+
+\noindent
+그 후, Generate 버튼을 클릭하면, 수식이 컴파일되어 PPT에 삽입됩니다. 만약, 수식이 마음에 들지 않는다면 Edit 버튼을 클릭하여 다시 수식을 수정할 수 있습니다. 이 과정을 반복하여 원하는 수식을 모두 삽입할 수 있습니다. 다음은 수식이 실제로 삽입된 예시입니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig9.png}
+    \caption{잘 삽입된 가우시안 적분}
+\end{figure}
+
+\noindent
+이렇게 Iguana\TeX을 이용한 수식 삽입에 대해 알아보았습니다. 자연과학에서 PPT를 통해 발표 자료를 만드는 과정에서 수식을 도입해야할 때, IguanaTeX은 매우 유용한 도구가 될 것이라고 스스로 자부합니다.
+
+\newpage
+
+\section{Iguana\TeX으로 표도 넣을 수 있나요?}
+
+이 부분은 약간의 응용입니다. 우리가 Iguana\TeX이 작동되는 원리는, \LaTeX 문서로 컴파일 된 것을 추출하여 벡터 이미지로 변환하는 것이었습니다. 그러면 만약, 문서로 컴파일 된 것이 수식이 아니라 표라면 어떨까요? 마찬가지로, 표도 추출 및 변환 과정을 거쳐 벡터 이미지로써 PPT에 삽입될 수 있습니다! 실제로 이를 조금 더 응용한 예시인 다음 그림을 보면 이해가 쉬울 것입니다.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{fig7.png}
+    \caption{IguanaTeX을 이용한 표 삽입 예시}
+\end{figure}
+
+\noindent
+\LaTeX 문법을 통해 표를 작성하는 것은 다음 링크의 LaTeX Table Generator의 도움을 받으면 아주 편리합니다. 링크는 다음과 같습니다. \href{https://www.tablesgenerator.com/latex_tables}{\textcolor{blue}{\underline{LaTeX Table Generator}}}
+
+\vspace{3mm}
+\noindent
+어떤가요? 이처럼 \LaTeX을 이용한 Iguana\TeX의 응용은 무궁무진합니다. 수식뿐만 아니라 표와 같은 다양한 요소들을 PPT에 손쉽게 삽입할 수 있는 강력한 도구입니다. 우리는 이 \LaTeX의 확장성과 범용성이 상당하기에 이를 이용하는 것이 매우 유용하다고 생각합니다. Iguana\TeX을 잘 활용하시길 바라며 글 마칩니다!
+
+\end{document}
